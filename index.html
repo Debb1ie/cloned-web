@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BISS - Creative Digital Agency</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF6B35;
+            --secondary: #004E89;
+            --accent: #F7B801;
+            --dark: #0D1821;
+            --light: #F4F4F9;
+            --text: #1A1A1A;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 0;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 5%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--dark);
+            letter-spacing: -0.02em;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .cta-nav {
+            padding: 0.75rem 2rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-nav:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            padding: 0 5%;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            letter-spacing: -0.03em;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: #666;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--dark);
+            border: 2px solid var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: var(--dark);
+            color: white;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 8rem 5%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-dark {
+            background: var(--dark);
+            color: white;
+        }
+
+        .section-content {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        .section-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .section-dark .section-description {
+            color: #bbb;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .card {
+            padding: 3rem 2.5rem;
+            background: white;
+            border-radius: 25px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .showcase {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .showcase-content h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .showcase-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: #aaa;
+        }
+
+        .showcase-visual {
+            width: 100%;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 4rem;
+            margin-top: 5rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Syne', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .section-dark .stat-label {
+            color: #aaa;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            color: white;
+        }
+
+        .cta-section .section-description {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 50px;
+            border: 2px solid var(--dark);
+            border-radius: 25px;
+            display: flex;
+            justify-content: center;
+            padding-top: 8px;
+            opacity: 0.6;
+            animation: fadeInOut 2s infinite;
+        }
+
+        .scroll-indicator::before {
+            content: '';
+            width: 6px;
+            height: 10px;
+            background: var(--dark);
+            border-radius: 3px;
+            animation: scroll 2s infinite;
+        }
+
+        @keyframes scroll {
+            0%, 100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(15px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% {
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .showcase {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Loading animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 107, 53, 0.2);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading" id="loading">
+        <div class="loader"></div>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <div class="content">
+        <nav id="navbar">
+            <div class="logo">BISS</div>
+            <ul class="nav-menu">
+                <li><a href="#work">Work</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="cta-nav">Get Started</button>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-content">
+                <h1>
+                    We Create <span class="gradient-text">Digital</span><br>
+                    Experiences
+                </h1>
+                <p class="hero-description">
+                    Transforming brands through cutting-edge design, innovative technology, and creative storytelling that captivates audiences worldwide.
+                </p>
+                <div class="hero-cta">
+                    <button class="btn btn-primary">View Our Work</button>
+                    <button class="btn btn-secondary">Get in Touch</button>
+                </div>
+            </div>
+            <div class="scroll-indicator"></div>
+        </section>
+
+        <section id="services">
+            <div class="section-content">
+                <div class="section-header">
+                    <div class="section-label">What We Do</div>
+                    <h2>Our Services</h2>
+                    <p class="section-description">
+                        We specialize in creating memorable digital experiences that drive results and elevate your brand to new heights.
+                    </p>
+                </div>
+
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="card-icon">🎨</div>
+                        <h3>Brand Design</h3>
+                        <p>Crafting unique visual identities that resonate with your audience and stand out in the market.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">💻</div>
+                        <h3>Web Development</h3>
+                        <p>Building responsive, high-performance websites with cutting-edge technologies and seamless user experiences.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📱</div>
+                        <h3>Digital Strategy</h3>
+                        <p>Developing comprehensive digital strategies that align with your business goals and maximize ROI.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🎬</div>
+                        <h3>Motion Graphics</h3>
+                        <p>Creating stunning 3D animations and motion graphics that bring your stories to life.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🚀</div>
+                        <h3>Product Design</h3>
+                        <p>Designing intuitive digital products that users love and businesses depend on.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📊</div>
+                        <h3>Analytics & Insights</h3>
+                        <p>Leveraging data to drive informed decisions and continuous improvement.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-dark" id="work">
+            <div class="section-content">
+                <div class="section-header">
+                    <div class="section-label">Portfolio</div>
+                    <h2>Featured Work</h2>
+                    <p class="section-description">
+                        Explore our latest projects and see how we've helped brands achieve their goals.
+                    </p>
+                </div>
+
+                <div class="showcase">
+                    <div class="showcase-content">
+                        <h3>Innovative Solutions</h3>
+                        <p>We combine creativity with technology to deliver solutions that not only look beautiful but also perform exceptionally.</p>
+                        <button class="btn btn-primary">View Case Study</button>
+                    </div>
+                    <div class="showcase-visual" id="showcase3d"></div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat">
+                        <div class="stat-number">150+</div>
+                        <div class="stat-label">Projects Completed</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Happy Clients</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Awards Won</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="section-content">
+                <div class="section-header">
+                    <div class="section-label">About Us</div>
+                    <h2>We're Creative Thinkers</h2>
+                    <p class="section-description">
+                        A team of passionate designers, developers, and strategists dedicated to pushing the boundaries of digital creativity.
+                    </p>
+                </div>
+
+                <div class="showcase">
+                    <div class="showcase-visual" id="about3d" style="background: linear-gradient(135deg, #f4f4f9, #e8e8ee);"></div>
+                    <div class="showcase-content" style="color: var(--dark);">
+                        <h3 style="color: var(--dark);">Our Philosophy</h3>
+                        <p style="color: #666;">We believe in the power of good design to transform businesses and create meaningful connections between brands and their audiences.</p>
+                        <button class="btn btn-secondary">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section" id="contact">
+            <div class="section-content">
+                <h2>Let's Create Something Amazing</h2>
+                <p class="section-description">
+                    Ready to take your digital presence to the next level? Let's talk about your project.
+                </p>
+                <button class="btn" style="background: white; color: var(--primary); margin-top: 2rem;">Start a Project</button>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-content">
+                <div class="logo" style="color: white; margin-bottom: 2rem;">BISS</div>
+                <p>&copy; 2026 BISS GmbH. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // Three.js Scene Setup
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ 
+            alpha: true, 
+            antialias: true,
+            powerPreference: "high-performance"
+        });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        camera.position.z = 5;
+
+        // Create morphing geometry
+        const geometry1 = new THREE.IcosahedronGeometry(1.5, 0);
+        const geometry2 = new THREE.TorusKnotGeometry(1, 0.3, 100, 16);
+        
+        const material = new THREE.MeshPhongMaterial({
+            color: 0xFF6B35,
+            shininess: 100,
+            specular: 0x444444,
+            wireframe: false,
+            transparent: true,
+            opacity: 0.9
+        });
+
+        const mainMesh = new THREE.Mesh(geometry1, material);
+        scene.add(mainMesh);
+
+        // Add wireframe overlay
+        const wireframeMaterial = new THREE.MeshBasicMaterial({
+            color: 0xF7B801,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.3
+        });
+        const wireframeMesh = new THREE.Mesh(geometry1, wireframeMaterial);
+        scene.add(wireframeMesh);
+
+        // Particle system
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 500;
+        const posArray = new Float32Array(particlesCount * 3);
+
+        for(let i = 0; i < particlesCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 10;
+        }
+
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.03,
+            color: 0x004E89,
+            transparent: true,
+            opacity: 0.6
+        });
+
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        scene.add(ambientLight);
+
+        const pointLight1 = new THREE.PointLight(0xFF6B35, 1.5, 100);
+        pointLight1.position.set(5, 5, 5);
+        scene.add(pointLight1);
+
+        const pointLight2 = new THREE.PointLight(0x004E89, 1.5, 100);
+        pointLight2.position.set(-5, -5, 5);
+        scene.add(pointLight2);
+
+        const pointLight3 = new THREE.PointLight(0xF7B801, 1, 100);
+        pointLight3.position.set(0, 5, -5);
+        scene.add(pointLight3);
+
+        // Mouse tracking
+        let mouseX = 0;
+        let mouseY = 0;
+        let targetX = 0;
+        let targetY = 0;
+
+        document.addEventListener('mousemove', (event) => {
+            mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+            mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        // Scroll tracking
+        let scrollY = 0;
+        let currentScrollY = 0;
+
+        window.addEventListener('scroll', () => {
+            scrollY = window.scrollY;
+        });
+
+        // Morphing animation
+        let morphProgress = 0;
+        let morphDirection = 1;
+
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const time = Date.now() * 0.001;
+
+            // Smooth mouse follow
+            targetX = mouseX * 0.3;
+            targetY = mouseY * 0.3;
+
+            mainMesh.rotation.x += (targetY - mainMesh.rotation.x) * 0.05;
+            mainMesh.rotation.y += (targetX - mainMesh.rotation.y) * 0.05;
+            
+            wireframeMesh.rotation.x = mainMesh.rotation.x;
+            wireframeMesh.rotation.y = mainMesh.rotation.y;
+
+            // Auto rotation
+            mainMesh.rotation.z += 0.002;
+            wireframeMesh.rotation.z = mainMesh.rotation.z;
+
+            // Particle animation
+            particlesMesh.rotation.y = time * 0.1;
+            particlesMesh.rotation.x = time * 0.05;
+
+            // Scroll-based position
+            currentScrollY += (scrollY - currentScrollY) * 0.1;
+            mainMesh.position.y = -currentScrollY * 0.001;
+            wireframeMesh.position.y = mainMesh.position.y;
+
+            // Morphing effect
+            morphProgress += 0.005 * morphDirection;
+            if (morphProgress >= 1 || morphProgress <= 0) {
+                morphDirection *= -1;
+            }
+
+            const scale = 1 + Math.sin(time * 0.5) * 0.1;
+            mainMesh.scale.set(scale, scale, scale);
+            wireframeMesh.scale.set(scale * 1.1, scale * 1.1, scale * 1.1);
+
+            // Animate lights
+            pointLight1.position.x = Math.sin(time * 0.7) * 5;
+            pointLight1.position.z = Math.cos(time * 0.7) * 5;
+            
+            pointLight2.position.x = Math.cos(time * 0.5) * 5;
+            pointLight2.position.y = Math.sin(time * 0.5) * 5;
+
+            pointLight3.position.z = Math.sin(time * 0.3) * 5;
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Button scroll functionality
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (this.textContent.includes('Work')) {
+                    document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
+                } else if (this.textContent.includes('Touch') || this.textContent.includes('Project')) {
+                    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Loading screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hidden');
+            }, 1000);
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.querySelectorAll('.card, .showcase, .stat').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.8s ease-out';
+            observer.observe(el);
+        });
+
+        // Add secondary 3D scenes for showcase sections
+        function createShowcaseScene(containerId) {
+            const showcaseContainer = document.getElementById(containerId);
+            if (!showcaseContainer) return;
+
+            const showcaseScene = new THREE.Scene();
+            const showcaseCamera = new THREE.PerspectiveCamera(75, showcaseContainer.offsetWidth / showcaseContainer.offsetHeight, 0.1, 1000);
+            const showcaseRenderer = new THREE.WebGLRenderer({ 
+                alpha: true, 
+                antialias: true 
+            });
+            
+            showcaseRenderer.setSize(showcaseContainer.offsetWidth, showcaseContainer.offsetHeight);
+            showcaseContainer.appendChild(showcaseRenderer.domElement);
+
+            showcaseCamera.position.z = 3;
+
+            // Create unique geometry for showcase
+            const showcaseGeometry = new THREE.TorusGeometry(0.8, 0.3, 16, 100);
+            const showcaseMaterial = new THREE.MeshPhongMaterial({
+                color: containerId === 'showcase3d' ? 0xF7B801 : 0xFF6B35,
+                shininess: 100,
+                wireframe: false
+            });
+
+            const showcaseMesh = new THREE.Mesh(showcaseGeometry, showcaseMaterial);
+            showcaseScene.add(showcaseMesh);
+
+            const showcaseLight = new THREE.PointLight(0xffffff, 1, 100);
+            showcaseLight.position.set(3, 3, 3);
+            showcaseScene.add(showcaseLight);
+
+            const showcaseAmbient = new THREE.AmbientLight(0xffffff, 0.5);
+            showcaseScene.add(showcaseAmbient);
+
+            function animateShowcase() {
+                requestAnimationFrame(animateShowcase);
+                showcaseMesh.rotation.x += 0.01;
+                showcaseMesh.rotation.y += 0.01;
+                showcaseRenderer.render(showcaseScene, showcaseCamera);
+            }
+
+            animateShowcase();
+        }
+
+        // Initialize showcase scenes
+        setTimeout(() => {
+            createShowcaseScene('showcase3d');
+            createShowcaseScene('about3d');
+        }, 500);
+    </script>
+</body>
+</html>
